@@ -14,7 +14,7 @@ jobs:
       - name: Extract ZIP
         run: |
           mkdir -p /tmp/ariyan
-          unzip -o ARIYAN_VPN_Android_WireGuard_Starter.zip -d /tmp/ariyan
+          unzip -o ARIYAN_VPN_OneTap_AutoConfig.zip -d /tmp/ariyan
           cp -R /tmp/ariyan/. .
 
       - uses: subosito/flutter-action@v2
