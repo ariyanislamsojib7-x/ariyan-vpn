@@ -1,4 +1,6 @@
-unzip -o ARiYAN_VPN_OneTap_AutoConfig.zip -d /tmp/ariyanname: Build ARiYAN VPN
+
+name: Build ARiYAN VPN
+
 on:
   workflow_dispatch:
   push:
@@ -7,10 +9,10 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - uses: actions/checkout@v4
 
-      
       - name: Extract ZIP
         run: |
           mkdir -p /tmp/ariyan
@@ -22,10 +24,13 @@ jobs:
           channel: stable
 
       - run: flutter create --platforms=android,ios --project-name ariyan_vpn .
+
       - run: flutter pub get
+
       - run: flutter build apk --release
 
       - uses: actions/upload-artifact@v4
         with:
           name: ariyan-vpn-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: build/app/outputs/flutter-apk/app-r
+          elease.apk
