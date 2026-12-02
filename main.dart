@@ -141,7 +141,7 @@ class _AriyanHomeState extends State<AriyanHome> with TickerProviderStateMixin {
     }
     final deviceId = await _deviceId();
     final publicKey = (await tunnel.publicKey()).trim();
-    if (publicKey.isEmpty) throw Exception('Could not create this phone's WireGuard public key.');
+    if (publicKey.isEmpty) throw Exception("Could not create this phone's WireGuard public key.");
     final uri = Uri.parse('${apiBaseUrl.replaceFirst(RegExp(r'/+$'), '')}/v1/devices/register');
     final response = await http.post(uri,
       headers: {'Content-Type': 'application/json'},
